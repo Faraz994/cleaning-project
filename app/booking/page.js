@@ -7,6 +7,31 @@ export default function Booking() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get("name");
+    const phone = formData.get("phone");
+    const email = formData.get("email");
+    const service = formData.get("service");
+    const date = formData.get("date");
+    const time = formData.get("time");
+    const area = formData.get("area");
+    const address = formData.get("address");
+    const instructions = formData.get("instructions");
+
+    const message = `*New Cleaning Booking Request* 🧽\n\n` +
+      `👤 *Name:* ${name}\n` +
+      `📞 *Phone:* ${phone}\n` +
+      `✉️ *Email:* ${email || "N/A"}\n\n` +
+      `🧹 *Service:* ${service}\n` +
+      `📅 *Date:* ${date}\n` +
+      `⏰ *Time:* ${time}\n` +
+      `📍 *Area:* ${area}\n` +
+      `🏠 *Address:* ${address}\n\n` +
+      `📝 *Instructions:* ${instructions || "None"}`;
+
+    const whatsappUrl = `https://wa.me/923001234567?text=${encodeURIComponent(message)}`;
+    
+    window.open(whatsappUrl, "_blank");
     setSubmitted(true);
   };
 
@@ -16,7 +41,7 @@ export default function Booking() {
         <span className="section-label">BOOK A CLEANING</span>
 
         <h1>
-          Let's get your space
+          Let&apos;s get your space
           <br />
           <span>clean.</span>
         </h1>
@@ -48,7 +73,7 @@ export default function Booking() {
                 <span>✓</span>
                 <div>
                   <strong>Quick Response</strong>
-                  <p>We'll contact you to confirm.</p>
+                  <p>We&apos;ll contact you to confirm.</p>
                 </div>
               </div>
 
@@ -111,6 +136,7 @@ export default function Booking() {
                       <label>Full Name *</label>
                       <input
                         type="text"
+                        name="name"
                         placeholder="Enter your name"
                         required
                       />
@@ -120,6 +146,7 @@ export default function Booking() {
                       <label>Phone Number *</label>
                       <input
                         type="tel"
+                        name="phone"
                         placeholder="03XX XXXXXXX"
                         required
                       />
@@ -130,6 +157,7 @@ export default function Booking() {
                     <label>Email</label>
                     <input
                       type="email"
+                      name="email"
                       placeholder="you@example.com"
                     />
                   </div>
@@ -141,7 +169,7 @@ export default function Booking() {
                   <div className="form-group">
                     <label>Service *</label>
 
-                    <select required defaultValue="">
+                    <select name="service" required defaultValue="">
                       <option value="" disabled>
                         Select a service
                       </option>
@@ -159,13 +187,13 @@ export default function Booking() {
                     <div className="form-group">
                       <label>Date *</label>
 
-                      <input type="date" required />
+                      <input type="date" name="date" required />
                     </div>
 
                     <div className="form-group">
                       <label>Preferred Time *</label>
 
-                      <select required defaultValue="">
+                      <select name="time" required defaultValue="">
                         <option value="" disabled>
                           Select time
                         </option>
@@ -187,7 +215,7 @@ export default function Booking() {
                   <div className="form-group">
                     <label>Area *</label>
 
-                    <select required defaultValue="">
+                    <select name="area" required defaultValue="">
                       <option value="" disabled>
                         Select your area
                       </option>
@@ -208,6 +236,7 @@ export default function Booking() {
                     <label>Complete Address *</label>
 
                     <textarea
+                      name="address"
                       rows="3"
                       placeholder="Enter your complete address"
                       required
@@ -218,6 +247,7 @@ export default function Booking() {
                     <label>Additional Instructions</label>
 
                     <textarea
+                      name="instructions"
                       rows="3"
                       placeholder="Anything else we should know?"
                     ></textarea>

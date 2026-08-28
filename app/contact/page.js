@@ -7,6 +7,23 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get("name");
+    const phone = formData.get("phone");
+    const email = formData.get("email");
+    const subject = formData.get("subject");
+    const messageContent = formData.get("message");
+
+    const message = `*New Contact Message* 💬\n\n` +
+      `👤 *Name:* ${name}\n` +
+      `📞 *Phone:* ${phone}\n` +
+      `✉️ *Email:* ${email || "N/A"}\n` +
+      `❓ *Subject:* ${subject}\n\n` +
+      `📝 *Message:* ${messageContent}`;
+
+    const whatsappUrl = `https://wa.me/923001234567?text=${encodeURIComponent(message)}`;
+    
+    window.open(whatsappUrl, "_blank");
     setSent(true);
   };
 
@@ -16,14 +33,14 @@ export default function Contact() {
         <span className="section-label">CONTACT US</span>
 
         <h1>
-          Let's talk about
+          Let&apos;s talk about
           <br />
           <span>your cleaning needs.</span>
         </h1>
 
         <p>
           Have a question? Need a custom quote? Send us a message
-          and we'll get back to you.
+          and we&apos;ll get back to you.
         </p>
       </section>
 
@@ -33,7 +50,7 @@ export default function Contact() {
             <span className="section-label">GET IN TOUCH</span>
 
             <h2>
-              We're here
+              We&apos;re here
               <br />
               <span>to help.</span>
             </h2>
@@ -110,7 +127,7 @@ export default function Contact() {
                 <h2>Message Sent!</h2>
 
                 <p>
-                  Thanks for contacting us. We'll get back to you
+                  Thanks for contacting us. We&apos;ll get back to you
                   shortly.
                 </p>
 
@@ -130,6 +147,7 @@ export default function Contact() {
 
                   <input
                     type="text"
+                    name="name"
                     placeholder="Enter your name"
                     required
                   />
@@ -140,6 +158,7 @@ export default function Contact() {
 
                   <input
                     type="tel"
+                    name="phone"
                     placeholder="03XX XXXXXXX"
                     required
                   />
@@ -150,6 +169,7 @@ export default function Contact() {
 
                   <input
                     type="email"
+                    name="email"
                     placeholder="you@example.com"
                   />
                 </div>
@@ -157,7 +177,7 @@ export default function Contact() {
                 <div className="form-group">
                   <label>Subject *</label>
 
-                  <select required defaultValue="">
+                  <select name="subject" required defaultValue="">
                     <option value="" disabled>
                       Select a subject
                     </option>
@@ -174,6 +194,7 @@ export default function Contact() {
                   <label>Message *</label>
 
                   <textarea
+                    name="message"
                     rows="5"
                     placeholder="How can we help?"
                     required
